@@ -27,26 +27,7 @@ The title names the component or area, then what happens: `<Component or area>: 
 
 The body says what happens and what should happen instead, how to see it, where it happens, and the version of the package on the last line. Leave out `## Steps` when there is nothing to reproduce, and `## Where` when you don't know it: never guess a file.
 
-For example, with the label `bug` (the problem is made up, only to show the format):
-
-```markdown
-Dialog: the footer overflows on narrow screens
-```
-
-```markdown
-On a screen narrower than 360px, the buttons in the footer of a dialog run past its right edge. They should wrap onto a second line inside the dialog.
-
-## Steps
-
-1. Render a `Dialog` with a `Dialog.Footer` that holds two buttons.
-2. Narrow the window below 360px.
-
-## Where
-
-`Dialog.Footer`
-
-margo-ui 10.0.1.
-```
+Each label has its [template](https://github.com/robertoattanasio/.github/tree/master/.github/ISSUE_TEMPLATE): pick it when you open the issue, and it sets the label and the sections to fill in.
 
 ## The rules
 
