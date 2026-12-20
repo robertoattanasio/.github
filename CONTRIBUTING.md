@@ -37,14 +37,19 @@ Every repository follows the same rules, written once in [tools](https://github.
 - [Package](https://github.com/robertoattanasio/tools/blob/master/docs/package.md): how a package is made
 - [Release](https://github.com/robertoattanasio/tools/blob/master/docs/release.md): how a package is released
 
-Read them before you start. The `CLAUDE.md` of each repository loads them for Claude.
+Read them before you start. The `AGENTS.md` of each repository points to them, and its `CLAUDE.md` loads them for Claude.
 
 ## Submitting a pull request
 
 Every change goes through an issue and a pull request, the maintainer's own included.
 
 1. Open an issue, or pick an open one.
-2. Create a branch from `master`, named after the issue: in a fork, or in the repository itself with write access.
+2. Create a branch from `master`, named `issues/<issue number>` and linked to the issue: in a fork, or in the repository itself with write access. One issue, one branch.
+
+   ```sh
+   gh issue develop 12 --name issues/12 --base master --checkout
+   ```
+
 3. Install the dependencies.
 
    ```sh
@@ -67,8 +72,16 @@ Every change goes through an issue and a pull request, the maintainer's own incl
    npx changeset
    ```
 
-7. Open the pull request to `master`, and link the issue.
+7. Open the pull request to `master`, and link the issue with `Closes #<issue number>` in its description: merging it closes the issue.
 
 ## Releasing
 
-Releases are published from GitHub with [Changesets](https://github.com/changesets/changesets). Each merged pull request adds its changeset, and an action keeps a "Version Packages" pull request open with the next version and its changelog. The maintainer merges it when it is time to release, and the package is published to npm. See [Release](https://github.com/robertoattanasio/tools/blob/master/docs/release.md).
+A package is released from GitHub with [Changesets](https://github.com/changesets/changesets). From the issue to npm:
+
+1. The issue gets its branch, `issues/<issue number>`.
+2. The change is committed on that branch together with its changeset: the bump (patch, minor, major) and a summary, in a file under `.changeset/`.
+3. The pull request is merged into `master` and closes the issue.
+4. An action opens a pull request named "Version Packages" and keeps it up to date: it holds the next version in `package.json` and the summaries in `CHANGELOG.md`.
+5. The maintainer merges "Version Packages" when it is time to release. That merge publishes the version to npm, tags it and writes the release on GitHub.
+
+Nothing is published until "Version Packages" is merged, and a change without a changeset is never released. The details are in [Release](https://github.com/robertoattanasio/tools/blob/master/docs/release.md).
